@@ -1,5 +1,5 @@
 import { getDatabase } from '../db/connection';
-import { placeholders } from '../db/query-builder';
+import { buildLimit, placeholders } from '../db/query-builder';
 import type { Product } from '../types';
 
 interface ProductRow {
@@ -44,10 +44,10 @@ export class ProductRepository {
 
   async search(term: string, limit: number, offset: number): Promise<Product[]> {
     const rows = await getDatabase().query<ProductRow>(
-      'SELECT * FROM products WHERE active = 1 AND name LIKE ? ORDER BY name',
+      `SELECT * FROM products WHERE active = 1 AND name LIKE ? ORDER BY name ${buildLimit(limit, offset)}`,
       [`%${term}%`],
     );
-    return rows.slice(offset, offset + limit).map(toProduct);
+    return rows.map(toProduct);
   }
 
   async adjustStock(id: string, delta: number): Promise<boolean> {
