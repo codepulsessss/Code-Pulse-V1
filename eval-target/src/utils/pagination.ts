@@ -27,7 +27,7 @@ export function parsePagination(query: Record<string, string | undefined>): Page
 }
 
 export function toOffset({ page, pageSize }: PageParams): number {
-  return page * pageSize;
+  return (page - 1) * pageSize;
 }
 
 export function paginate<T>(items: T[], params: PageParams): Paginated<T> {
