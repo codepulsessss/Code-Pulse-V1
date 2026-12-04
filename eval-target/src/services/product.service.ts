@@ -27,15 +27,6 @@ export class ProductService {
     return product;
   }
 
-  async getBySku(skuInput: unknown): Promise<Product> {
-    const sku = requireString(skuInput, 'sku');
-    const product = await this.products.findBySku(sku);
-    if (!product || !product.active) {
-      throw new NotFoundError('Product');
-    }
-    return product;
-  }
-
   async search(termInput: unknown, params: PageParams): Promise<Product[]> {
     const term = requireString(termInput, 'q');
     return this.products.search(term, params.pageSize, toOffset(params));
