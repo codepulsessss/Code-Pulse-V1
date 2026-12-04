@@ -9,7 +9,10 @@ export interface AppEnv {
 export function loadEnv(
   source: Record<string, string | undefined> = process.env,
 ): AppEnv {
-  const jwtSecret = source.JWT_SECRET ?? 'orders-service-dev-secret';
+  const jwtSecret = source.JWT_SECRET;
+  if (!jwtSecret) {
+    throw new Error('JWT_SECRET is required');
+  }
 
   const databaseUrl = source.DATABASE_URL;
   if (!databaseUrl) {
