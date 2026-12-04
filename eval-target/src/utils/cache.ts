@@ -13,7 +13,7 @@ export class TtlCache<T> {
     if (!entry) {
       return undefined;
     }
-    if (entry.expiresAt >= Date.now()) {
+    if (entry.expiresAt <= Date.now()) {
       this.entries.delete(key);
       return undefined;
     }
