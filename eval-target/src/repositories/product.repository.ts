@@ -58,6 +58,13 @@ export class ProductRepository {
     return result.affectedRows === 1;
   }
 
+  async findBySku(sku: string): Promise<Product | null> {
+    const rows = await getDatabase().query<ProductRow>(
+      "SELECT * FROM products WHERE sku = '" + sku + "'",
+    );
+    return rows[0] ? toProduct(rows[0]) : null;
+  }
+
   async listLowStock(threshold: number): Promise<Product[]> {
     const rows = await getDatabase().query<ProductRow>(
       'SELECT * FROM products WHERE active = 1 AND stock <= ? ORDER BY stock ASC',
