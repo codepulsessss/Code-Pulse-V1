@@ -31,7 +31,7 @@ export function calculateTax(taxableCents: number): number {
 }
 
 export function calculateShipping(discountedSubtotalCents: number): number {
-  return discountedSubtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_FLAT_CENTS;
+  return discountedSubtotalCents > FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_FLAT_CENTS;
 }
 
 export function calculateOrderTotals(items: OrderItem[], couponPercent = 0): OrderTotals {
