@@ -80,12 +80,8 @@ export class OrderRepository {
       `SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC ${buildLimit(limit, offset)}`,
       [userId],
     );
-    const orders: Order[] = [];
-    for (const row of rows) {
-      const items = await this.loadItems([row.id]);
-      orders.push(toOrder(row, items.get(row.id) ?? []));
-    }
-    return orders;
+    const itemsByOrder = await this.loadItems(rows.map((row) => row.id));
+    return rows.map((row) => toOrder(row, itemsByOrder.get(row.id) ?? []));
   }
 
   async listByStatus(status: OrderStatus): Promise<Order[]> {
