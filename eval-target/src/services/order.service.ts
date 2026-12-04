@@ -111,6 +111,10 @@ export class OrderService {
     if (order.status === 'shipped') {
       throw new ConflictError('Shipped orders cannot be cancelled');
     }
+    if (order.status === 'cancelled') {
+      return order;
+    }
+
     await this.orders.updateStatus(order.id, 'cancelled');
     await this.inventory.release(order.items);
     await this.audit.record(actor.id, 'order.cancel', order.id);
