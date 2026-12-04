@@ -47,8 +47,13 @@ export class ReportService {
       .sort((a, b) => b[1] - a[1])
       .slice(0, limit);
 
-    const products = await this.products.findByIds(ranked.map(([productId]) => productId));
-    const nameById = new Map(products.map((product) => [product.id, product.name]));
+    const nameById = new Map<string, string>();
+    for (const [productId] of ranked) {
+      const product = await this.products.findById(productId);
+      if (product) {
+        nameById.set(productId, product.name);
+      }
+    }
 
     return ranked.map(([productId, unitsSold]) => ({
       productId,
