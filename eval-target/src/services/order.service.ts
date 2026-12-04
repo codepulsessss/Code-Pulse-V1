@@ -81,7 +81,11 @@ export class OrderService {
       throw error;
     }
 
-    await this.audit.record(userId, 'order.place', order.id);
+    try {
+      await this.audit.record(userId, 'order.place', order.id);
+    } catch {
+      // ignore audit failures
+    }
 
     const user = await this.users.findById(userId);
     if (user) {
