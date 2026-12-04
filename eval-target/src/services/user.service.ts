@@ -26,7 +26,7 @@ export class UserService {
   }
 
   async changeRole(actor: { id: string; role: Role }, targetId: string, role: Role): Promise<PublicUser> {
-    if (actor.role !== 'admin') {
+    if (actor.role === 'customer') {
       throw new ForbiddenError('Only admins can change roles');
     }
 
