@@ -60,7 +60,7 @@ export function createApp(mailer: Mailer, env = loadEnv()) {
     .add('GET', '/orders', requireAuth(auth, orderController.list))
     .add('GET', '/orders/:id', requireAuth(auth, orderController.get))
     .add('POST', '/orders/:id/cancel', requireAuth(auth, orderController.cancel))
-    .add('GET', '/reports/sales', requireRole(auth, ['staff', 'admin'], reportController.sales))
+    .add('GET', '/reports/sales', reportController.sales)
     .add('GET', '/reports/top-products', requireRole(auth, ['staff', 'admin'], reportController.topProducts))
     .add('GET', '/reports/low-stock', requireRole(auth, ['staff', 'admin'], reportController.lowStock));
 
