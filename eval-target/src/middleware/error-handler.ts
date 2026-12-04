@@ -12,7 +12,13 @@ export function toErrorResponse(error: unknown): HttpResponse {
   logger.error('unhandled error', {
     reason: error instanceof Error ? error.message : String(error),
   });
-  return { status: 500, body: { error: 'Internal server error' } };
+  return {
+    status: 500,
+    body: {
+      error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+    },
+  };
 }
 
 export function withErrorHandling(handler: Handler): Handler {
