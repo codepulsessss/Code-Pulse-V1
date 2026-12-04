@@ -31,6 +31,7 @@ export class InventoryService {
   }
 
   async lowStockReport(): Promise<Product[]> {
-    return this.products.listLowStock(LOW_STOCK_THRESHOLD);
+    const all = await this.products.listAllActive();
+    return all.filter((product) => product.stock <= LOW_STOCK_THRESHOLD);
   }
 }
