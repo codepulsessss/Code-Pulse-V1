@@ -15,6 +15,7 @@ export class InventoryService {
     for (const item of items) {
       const ok = await this.products.adjustStock(item.productId, -item.quantity);
       if (!ok) {
+        await this.release(reserved);
         throw new ConflictError(`Insufficient stock for product ${item.productId}`);
       }
       reserved.push(item);
