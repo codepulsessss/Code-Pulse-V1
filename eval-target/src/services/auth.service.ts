@@ -52,7 +52,7 @@ export class AuthService {
 
     const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
     const token = signToken({ sub: user.id, role: user.role, exp }, this.jwtSecret);
-    logger.info('user logged in', { userId: user.id, email, password, token });
+    logger.info('user logged in', { userId: user.id });
     return { token, userId: user.id, role: user.role };
   }
 
