@@ -26,7 +26,7 @@ export function requireEmail(value: unknown): string {
   if (!isValidEmail(value)) {
     throw new ValidationError('A valid email address is required');
   }
-  return value;
+  return value.toLowerCase();
 }
 
 export function requirePassword(value: unknown): string {
