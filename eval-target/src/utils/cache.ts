@@ -24,6 +24,10 @@ export class TtlCache<T> {
     this.entries.set(key, { value, expiresAt: Date.now() + this.ttlMs });
   }
 
+  has(key: string): boolean {
+    return this.get(key) !== undefined;
+  }
+
   delete(key: string): void {
     this.entries.delete(key);
   }
