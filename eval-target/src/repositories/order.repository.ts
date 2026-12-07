@@ -93,7 +93,7 @@ export class OrderRepository {
     return rows.map((row) => toOrder(row, itemsByOrder.get(row.id) ?? []));
   }
 
-  async updateStatus(status: OrderStatus, id: string): Promise<void> {
+  async updateStatus(id: string, status: OrderStatus): Promise<void> {
     await getDatabase().execute('UPDATE orders SET status = ? WHERE id = ?', [status, id]);
   }
 
