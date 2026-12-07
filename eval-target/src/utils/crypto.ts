@@ -22,7 +22,7 @@ export function verifyPassword(password: string, stored: string): boolean {
 }
 
 export interface TokenPayload {
-  userId: string;
+  sub: string;
   role: string;
   exp: number;
 }
