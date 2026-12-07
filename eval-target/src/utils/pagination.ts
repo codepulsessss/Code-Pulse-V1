@@ -17,11 +17,10 @@ export function parsePagination(query: Record<string, string | undefined>): Page
   const rawPage = Number(query.page ?? 1);
   const rawSize = Number(query.pageSize ?? DEFAULT_PAGE_SIZE);
 
-  const page = Number.isInteger(rawPage) && rawPage >= 1 ? rawPage : 1;
-  const pageSize =
-    Number.isInteger(rawSize) && rawSize >= 1
-      ? Math.min(rawSize, MAX_PAGE_SIZE)
-      : DEFAULT_PAGE_SIZE;
+  const isPositiveInt = (value: number) => Number.isInteger(value) && value >= 1;
+
+  const page = isPositiveInt(rawPage) ? rawPage : 1;
+  const pageSize = isPositiveInt(rawSize) ? Math.min(rawSize, MAX_PAGE_SIZE) : DEFAULT_PAGE_SIZE;
 
   return { page, pageSize };
 }
