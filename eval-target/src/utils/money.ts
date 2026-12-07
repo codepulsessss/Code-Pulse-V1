@@ -18,9 +18,9 @@ export function addCents(...values: number[]): number {
 }
 
 /**
- * Returns the portion of `cents` described by `ratio`, where ratio is a
- * fraction between 0 and 1 (for example 0.15 means 15%).
+ * Returns `percent` percent of `cents`, where percent is expressed on a
+ * 0-100 scale (for example 15 means 15%).
  */
-export function percentageOf(cents: number, ratio: number): number {
-  return Math.round(cents * ratio);
+export function percentageOf(cents: number, percent: number): number {
+  return Math.round((cents * percent) / 100);
 }
