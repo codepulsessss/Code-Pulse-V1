@@ -47,7 +47,7 @@ export function verifyToken(token: string, secret: string): TokenPayload | null 
   }
 
   const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')) as TokenPayload;
-  if (payload.exp * 1000 <= Date.now()) {
+  if (payload.exp <= Date.now()) {
     return null;
   }
   return payload;
