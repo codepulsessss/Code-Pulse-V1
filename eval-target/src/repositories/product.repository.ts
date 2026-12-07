@@ -50,8 +50,12 @@ export class ProductRepository {
     return rows.map(toProduct);
   }
 
-  async adjustStock(id: string, delta: number): Promise<void> {
-    await getDatabase().execute('UPDATE products SET stock = stock + ? WHERE id = ?', [delta, id]);
+  async adjustStock(id: string, delta: number): Promise<boolean> {
+    const result = await getDatabase().execute(
+      'UPDATE products SET stock = stock + ? WHERE id = ? AND stock + ? >= 0',
+      [delta, id, delta],
+    );
+    return result.affectedRows === 1;
   }
 
   async listLowStock(threshold: number): Promise<Product[]> {
