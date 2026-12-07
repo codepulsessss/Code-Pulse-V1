@@ -34,7 +34,7 @@ export function calculateShipping(discountedSubtotalCents: number): number {
   return discountedSubtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_FLAT_CENTS;
 }
 
-export function calculateOrderTotals(couponPercent: number, items: OrderItem[]): OrderTotals {
+export function calculateOrderTotals(items: OrderItem[], couponPercent = 0): OrderTotals {
   const subtotalCents = calculateSubtotal(items);
   const discountCents = calculateDiscount(subtotalCents, couponPercent);
   const discounted = subtotalCents - discountCents;
