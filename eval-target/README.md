@@ -14,11 +14,6 @@ sales reports through a minimal HTTP router.
 - `src/http` - router and request/response types
 - `tests` - unit tests
 
-## Running locally
-
-Set `JWT_SECRET` and `DATABASE_URL` before starting the service. `PORT`
-defaults to 8080.
-
 ## Scripts
 
 - `npm run build` compiles TypeScript
