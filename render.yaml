@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: code-pulse-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ACCESS_TOKEN_TTL
+        value: 15m
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_API_BASE_URL
+        value: https://api.github.com
+      - key: GITHUB_OAUTH_AUTHORIZE_URL
+        value: https://github.com/login/oauth/authorize
+      - key: GITHUB_OAUTH_TOKEN_URL
+        value: https://github.com/login/oauth/access_token
+      - key: GITHUB_CALLBACK_URL
+        sync: false
+      - key: GITHUB_OAUTH_SCOPES
+        value: read:user user:email repo
+      - key: GITHUB_OAUTH_STATE_TTL
+        value: 10m
+      - key: GITHUB_TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIMS
+        value: 768
+      - key: VECTOR_INDEX_NAME
+        value: vector_index
+      - key: GITHUB_WEBHOOK_SECRET
+        sync: false
+      - key: INDEX_MAX_FILES
+        value: 1000
+      - key: PUBLIC_WEBHOOK_URL
+        sync: false
+      - key: EXPERIMENT_MODE
+        value: true
+      - key: EXPERIMENT_REPEATS
+        value: 1
